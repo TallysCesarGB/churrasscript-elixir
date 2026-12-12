@@ -1,0 +1,12 @@
+# Churrasco de fim de semestre da turma de ADS
+churrasco "Churrasco da Turma" {
+    local "Sitio de Tallys"
+    data 19/12/2026
+    horario 18:30
+
+    pessoa "Rangel" leva "carne" 2 kg por 89.90, "refrigerante" 2 l por 12.00
+    pessoa "Tallys" leva "linguiça" 1500 g por 37.50, "carvao" 3 kg por 25.00
+    pessoa "Joao" leva "gelo" 2 pacote por 10.00
+
+    proibido "chegar sem nada"
+}

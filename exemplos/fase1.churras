@@ -1,0 +1,6 @@
+churrasco "Churrasco ADS" {
+    local "sitio de Tallys"
+    horario 20:00
+    pessoa "Rangel" leva "carne" 2 kg
+    pessoa "Tallys" leva "linguiça" 3 kg, "gelo" 2 pacote
+}

@@ -1,0 +1,5 @@
+churrasco "Churrasco da Turma" {
+    local "Sitio de Tallys"
+    horario 18:30
+    pessoa "Rangel" leva "carne" 2 kg "refrigerante" 2 l
+}
