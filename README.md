@@ -1,5 +1,7 @@
 # ChurrasScript — Fase 2 (Elixir + parser combinators)
 
+![ChurrasScript — Fase 2](docs/img/capa.jpg)
+
 Segunda fase da DSL **ChurrasScript** (Paradigmas de Linguagens de Programação — ADS/IFRN Pau dos Ferros, Profª Beatriz Soares).
 Autores: **Tallys Cesar** e **Rangel Gomes**.
 
@@ -16,6 +18,20 @@ mix churras exemplos/erro_sintaxe.churras  # erro de sintaxe com linha/coluna
 mix churras exemplos/erro_tipo.churras     # erros de tipo
 mix churras exemplos/derivacao.churras --ast   # mostra a AST
 ```
+
+## Da gramática ao código
+
+Cada regra da EBNF vira uma função, e cada parte da regra vira um combinador:
+
+![Regra participante em EBNF e em Elixir](docs/img/gramatica-x-codigo.jpg)
+
+O `p_or` faz escolha ordenada, então a ordem das alternativas importa. Com `NUMERO` antes de `HORA`, a entrada `18:30` casaria só o `18`:
+
+![Escolha ordenada em valor](docs/img/escolha-ordenada.jpg)
+
+Cada passo da derivação mais à esquerda da fase 1 corresponde a um nó da AST que o parser devolve com `--ast`:
+
+![Derivação lado a lado com a AST](docs/img/derivacao-x-ast.jpg)
 
 ## Estrutura
 
@@ -62,3 +78,17 @@ churrasco "Churrasco da Turma" {
     proibido "chegar sem nada"
 }
 ```
+
+## Demonstração
+
+**Programa válido** — o interpretador gera a lista de compras e divide os custos:
+
+![Programa válido e sua saída](docs/img/demo-programa-valido.jpg)
+
+**Erro de sintaxe** — o parser não lança exceção; devolve o erro com linha e coluna:
+
+![Erro de sintaxe com posição](docs/img/demo-erro-sintaxe.jpg)
+
+**Erro de tipo** — o verificador encontra todos os erros de uma vez:
+
+![Erros de tipo](docs/img/demo-erro-tipo.jpg)
